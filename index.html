@@ -101,6 +101,47 @@
   .tmnote { font-size: 13px; margin-top: 6px; }
   .tmdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
   .tmcomment { margin-top: 8px; font-size: 14px; padding: 10px; min-height: 60px; }
+  #tabAI { --m3-sc:#211F26; --m3-sch:#2B2930; --m3-on:#E6E0E9; --m3-var:#CAC4D0; --m3-out:#938F99; --m3-pri:#D0BCFF; --m3-onpri:#381E72;
+    --m3-sec:#4A4458; --m3-onsec:#E8DEF8; --m3-err:#F2B8B5; --m3-ok:#B5E6A2; font-family: Roboto, system-ui, sans-serif; }
+  .m3card { background: var(--m3-sc); color: var(--m3-on); border-radius: 28px; padding: 18px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .m3name { font-size: 18px; font-weight: 500; }
+  .m3hint { font-size: 12.5px; color: var(--m3-var); margin: 6px 2px; line-height: 1.45; }
+  .m3label { font-size: 12px; color: var(--m3-var); margin: 14px 4px 6px; letter-spacing: .4px; }
+  .m3seg { display: flex; border: 1px solid var(--m3-out); border-radius: 20px; overflow: hidden; }
+  .m3seg button { flex: 1; height: 40px; border: 0; border-right: 1px solid var(--m3-out); background: transparent; color: var(--m3-on); font: 500 14px Roboto, system-ui, sans-serif; cursor: pointer; }
+  .m3seg button:last-child { border-right: 0; }
+  .m3seg button.on { background: var(--m3-sec); color: var(--m3-onsec); }
+  .m3switch { display: flex; align-items: center; gap: 14px; margin-top: 16px; cursor: pointer; font-size: 14px; }
+  .m3switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .m3track { position: relative; width: 52px; height: 32px; border-radius: 16px; border: 2px solid var(--m3-out); background: #36343B; flex: none; transition: .15s; }
+  .m3thumb { position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--m3-out); transition: .15s; }
+  .m3switch input:checked + .m3track { background: var(--m3-pri); border-color: var(--m3-pri); }
+  .m3switch input:checked + .m3track .m3thumb { left: 26px; top: 2px; width: 24px; height: 24px; background: var(--m3-onpri); }
+  .m3head { display: flex; align-items: center; gap: 12px; }
+  .m3grow { flex: 1; min-width: 0; }
+  .m3av { width: 40px; height: 40px; border-radius: 50%; background: var(--m3-pri); color: var(--m3-onpri); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
+  .m3chip { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 8px; border: 1px solid var(--m3-out); font-size: 12px; color: var(--m3-var); }
+  .m3chip.ok { background: rgba(181,230,162,.14); border-color: transparent; color: var(--m3-ok); }
+  .m3icon { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: var(--m3-var); cursor: pointer; font-size: 12px; }
+  .m3field { position: relative; margin-top: 16px; }
+  .m3field input { width: 100%; height: 56px; padding: 20px 48px 4px 16px; border-radius: 4px; border: 1px solid var(--m3-out); background: transparent; color: var(--m3-on); font-size: 16px; margin: 0; }
+  .m3field label { position: absolute; left: 16px; top: 17px; color: var(--m3-var); font-size: 16px; transition: .15s; pointer-events: none; margin: 0; }
+  .m3field input:focus + label, .m3field input:not(:placeholder-shown) + label { top: 6px; font-size: 12px; color: var(--m3-pri); }
+  .m3field input:focus { border-color: var(--m3-pri); outline: 1px solid var(--m3-pri); }
+  .m3eye { position: absolute; right: 6px; top: 8px; width: 40px; height: 40px; border: 0; background: transparent; color: var(--m3-var); font-size: 18px; cursor: pointer; }
+  .m3actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+  .m3tonal { height: 40px; padding: 0 24px; border-radius: 20px; border: 0; background: var(--m3-sec); color: var(--m3-onsec); font: 500 14px Roboto, system-ui, sans-serif; cursor: pointer; width: auto; margin: 0; }
+  .m3tonal:disabled { opacity: .5; }
+  .m3text { height: 40px; padding: 0 12px; border: 0; background: transparent; color: var(--m3-pri); font: 500 14px Roboto, system-ui, sans-serif; cursor: pointer; width: auto; margin: 0; }
+  .m3result { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--m3-var); }
+  .m3result.good { color: var(--m3-ok); } .m3result.bad { color: var(--m3-err); }
+  .m3sel { margin-top: 14px; }
+  .m3sel label { font-size: 12px; color: var(--m3-var); display: block; margin-bottom: 6px; }
+  .m3sel select { width: 100%; height: 48px; border-radius: 12px; border: 1px solid var(--m3-out); background: var(--m3-sch); color: var(--m3-on); padding: 0 12px; font-size: 14px; }
+  #snack { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #322F35; color: #F5EFF7; padding: 12px 20px; border-radius: 8px; font-size: 14px; opacity: 0; pointer-events: none; transition: .2s; z-index: 50; max-width: 90%; }
+  #snack.show { opacity: 1; }
+  .gitem { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-top: 8px; background: var(--card); }
+  .gitem div { min-width: 0; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -127,6 +168,7 @@
     <button data-tab="tabRes">Results</button>
     <button data-tab="tabApp">App update</button>
     <button data-tab="tabAI">AI settings</button>
+    <button data-tab="tabAsg">Assignments</button>
     <button data-tab="tabCls">Classes</button>
   </nav>
 
@@ -153,6 +195,13 @@
         <span>Shuffle questions and options for each student</span>
       </label>
 
+      <details class="item" id="genBox" style="margin-top:14px">
+        <summary class="hint" style="cursor:pointer"><b>AI helper</b> &mdash; tell it what to make</summary>
+        <textarea id="genPrompt" rows="3" placeholder="e.g. Make 10 MCQs on photosynthesis for class 9 and 2 written questions. Also one assignment about a person I admire."></textarea>
+        <button id="genBtn" class="full" type="button">Make with AI</button>
+        <div id="genMsg" class="msg"></div>
+        <div id="genOut"></div>
+      </details>
       <h2>Questions <span id="qcount" class="count"></span></h2>
       <details style="margin-top:6px">
         <summary class="hint" style="cursor:pointer">Paste many questions at once</summary>
@@ -230,25 +279,44 @@
       </div>
     </div>
 
-    <!-- AI SETTINGS -->
+    <!-- AI SETTINGS (Material 3) -->
     <div id="tabAI" class="hide">
-      <div class="item">
-        <b>AI marking</b>
-        <div class="meta" style="margin-top:6px">Choose which AI marks the written answers. If your main AI is busy or fails, the next ones in the list are tried automatically. API keys are kept in Supabase secrets and never appear on this page. MCQs are always marked from your answer key, not by AI.</div>
-        <label class="f">Main AI<select id="aiMain"></select></label>
-        <label class="f" style="display:flex;align-items:center;gap:12px">
-          <input id="aiFall" type="checkbox" style="width:22px;height:22px;flex:none;accent-color:var(--gold)">
-          <span>If it is busy or fails, try the next AI in the list below</span>
-        </label>
+      <div id="aiOld" class="m3card hide">
+        <div class="m3name">One step needed</div>
+        <div class="m3hint" style="font-size:14px">The AI function in Supabase is still the old version. Open Supabase, then Edge Functions, then <b>grade-multi</b>, then Code. Replace everything with the new <b>grade-multi.ts</b> file and press Deploy. Then press the button below.</div>
+        <div class="m3actions"><button class="m3tonal" type="button" id="aiRetry">I did it, check again</button></div>
       </div>
-      <div id="aiList"></div>
-      <button id="aiSave" class="full" type="button">Save AI settings</button>
-      <button id="aiCheck" class="ghost full" type="button">Check keys again</button>
-      <div id="aiSetMsg" class="msg"></div>
-      <div class="item">
-        <b>How to add a key</b>
-        <div class="hint">1. Get an API key from the AI's website. 2. In Supabase open Edge Functions, then Secrets, and add the key with the exact name shown under each AI above (for example GROQ_API_KEY). 3. Come back here and press "Check keys again": the AI shows "ready". 4. Press Test to try it. The order above is the order the AIs are tried when the main one is busy.</div>
+      <div id="aiRoot">
+        <div class="m3card">
+          <div class="m3name">AI for marking and making questions</div>
+          <div class="m3hint">Paste an API key and press Test API. This page finds the free models and picks one for you. Keys are saved on the server and are never shown again.</div>
+          <div class="m3label">Main AI</div>
+          <div class="m3seg" id="aiMainSeg"></div>
+          <label class="m3switch"><input id="aiFall" type="checkbox"><span class="m3track"><span class="m3thumb"></span></span><span>If it is busy, try the next AI</span></label>
+        </div>
+        <div id="aiCards"></div>
       </div>
+    </div>
+
+    <!-- ASSIGNMENTS -->
+    <div id="tabAsg" class="hide">
+      <h2>New assignment</h2>
+      <label class="f">Title (optional)<input id="asgTitle" type="text" placeholder="e.g. My hero"></label>
+      <label class="f">Question<textarea id="asgQ" rows="5" placeholder="Write the question the students will answer"></textarea></label>
+      <div class="row">
+        <label class="f">Time limit (minutes)<input id="asgMin" type="number" min="1" max="600" value="30" inputmode="numeric"></label>
+        <label class="f">Code (empty = made for you)<input id="asgCode" type="text" autocapitalize="characters"></label>
+      </div>
+      <label class="f" style="display:flex;align-items:center;gap:12px">
+        <input id="asgAuto" type="checkbox" style="width:24px;height:24px;flex:none;accent-color:var(--gold)">
+        <span>Auto-submit when the time ends</span>
+      </label>
+      <button id="asgCreate" class="full" type="button">Create assignment</button>
+      <div id="asgMsg" class="msg"></div>
+      <p class="hint">Students can leave the app while they work. There are no violations and no screen pinning. They write with the app's own keyboard (the phone keyboard and paste are off) and can use bold, italic, underline and text size.</p>
+      <h2>Your assignments</h2>
+      <div id="asgList"></div>
+      <div id="asgEntries"></div>
     </div>
 
     <!-- APP UPDATE -->
@@ -341,11 +409,12 @@ $('out').onclick = async () => { await sb.auth.signOut(); show('login'); };
 document.querySelectorAll('.tabs button').forEach((b) => {
   b.onclick = () => {
     document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
-    ['tabNew', 'tabList', 'tabRes', 'tabApp', 'tabAI', 'tabCls'].forEach((t) => $(t).classList.toggle('hide', t !== b.dataset.tab));
+    ['tabNew', 'tabList', 'tabRes', 'tabApp', 'tabAI', 'tabAsg', 'tabCls'].forEach((t) => $(t).classList.toggle('hide', t !== b.dataset.tab));
     if (b.dataset.tab === 'tabList') loadQuizzes();
     if (b.dataset.tab === 'tabRes') loadResultQuizzes();
     if (b.dataset.tab === 'tabApp') loadAppCfg();
     if (b.dataset.tab === 'tabAI') aiLoad();
+    if (b.dataset.tab === 'tabAsg') asgLoad();
   };
 });
 const goTab = (t) => document.querySelector('.tabs button[data-tab="' + t + '"]').click();
@@ -1254,23 +1323,29 @@ function tmReportHtml(text, hls) {
   return tmTextHtml(text, hls, -1).replace(/\n/g, '<br>');
 }
 
-/* ---------- AI settings: choose, order and test the marking AIs ---------- */
+/* ---------- AI settings (Material 3): keys, Test API, free models ---------- */
 const GRADE_FN = 'grade-multi';
-const AI_NAMES = { gemini: 'Gemini', groq: 'Groq', xai: 'Grok (xAI)', mistral: 'Mistral', ollama: 'Ollama', custom: 'Custom 1', custom2: 'Custom 2' };
-const AI_HELP = {
-  gemini: 'Key name in Supabase secrets: GEMINI_API_KEY (Google AI Studio).',
-  groq: 'Key name in Supabase secrets: GROQ_API_KEY (console.groq.com).',
-  xai: 'Key name in Supabase secrets: XAI_API_KEY (console.x.ai).',
-  mistral: 'Key name in Supabase secrets: MISTRAL_API_KEY (console.mistral.ai).',
-  ollama: 'Needs the public https address of your Ollama server (for example through a tunnel) and a model name. Add OLLAMA_API_KEY only if your server asks for a key.',
-  custom: 'Any service with an OpenAI-style chat address. Key name: CUSTOM_API_KEY.',
-  custom2: 'Same as Custom 1. Key name: CUSTOM2_API_KEY.',
+const AI_IDS = ['gemini', 'groq', 'openrouter'];
+const AI_NAMES = { gemini: 'Gemini', groq: 'Groq', openrouter: 'OpenRouter', xai: 'Grok (xAI)', mistral: 'Mistral', ollama: 'Ollama', custom: 'Custom 1', custom2: 'Custom 2' };
+const AI_LINK = { gemini: 'aistudio.google.com/apikey', groq: 'console.groq.com/keys', openrouter: 'openrouter.ai/keys' };
+const AI_NOTE = {
+  gemini: 'Free tier: flash models.',
+  groq: 'Free tier: fast, with daily limits.',
+  openrouter: 'Free models end with :free and have small limits.',
 };
-let aiWork = null;      // the settings being edited
-let aiStat = [];        // what the server says about each AI (key found? ready?)
-let aiDirty = false;
+let aiSet = { provider: 'gemini', auto_fallback: true, order: AI_IDS.slice() };
+let aiStat = [];
+let aiOld = false;      // true while an old version of the grading function is still deployed
+let aiBusy = {};        // provider -> a Test API is running
+const aiLabel = (id) => AI_NAMES[id] || id;
 
-const aiLabel = (id) => (aiWork && aiWork.config[id] && aiWork.config[id].label) || AI_NAMES[id] || id;
+function snack(text) {
+  const s = $('snack');
+  s.textContent = text;
+  s.classList.add('show');
+  clearTimeout(snack.t);
+  snack.t = setTimeout(() => s.classList.remove('show'), 2200);
+}
 
 function aiFillGradeSelect() {
   const sel = $('aiProv');
@@ -1284,128 +1359,329 @@ function aiFillGradeSelect() {
 
 async function aiStatus() {
   const { data, error } = await sb.functions.invoke(GRADE_FN, { body: { action: 'status' } });
-  aiStat = (!error && data && Array.isArray(data.providers)) ? data.providers : [];
+  const ok = !error && data && Array.isArray(data.providers);
+  aiStat = ok ? data.providers.filter((p) => AI_IDS.includes(p.id)) : [];
+  aiOld = !!ok && data.version !== 2;
+  if (aiOld) aiStat = [];
   aiFillGradeSelect();
-  return !error;
+  return ok;
+}
+
+function aiCardHtml(id, i) {
+  const st = aiStat.find((x) => x.id === id) || {};
+  const ready = !!st.usable;
+  const chip = ready ? '<span class="m3chip ok">Ready &middot; key ending ' + esc(st.last4) + '</span>'
+    : '<span class="m3chip">No key yet</span>';
+  const models = (st.models || []).map((m) => '<option value="' + esc(m) + '"' + (m === st.model ? ' selected' : '') + '>' + esc(m) + '</option>').join('');
+  return '<div class="m3card" data-p="' + id + '">' +
+    '<div class="m3head"><div class="m3av">' + esc(aiLabel(id)[0]) + '</div>' +
+    '<div class="m3grow"><div class="m3name">' + (i + 1) + '. ' + esc(aiLabel(id)) + '</div>' + chip + '</div>' +
+    '<div><button class="m3icon" type="button" data-up="' + id + '" aria-label="Move up">&#9650;</button><button class="m3icon" type="button" data-down="' + id + '" aria-label="Move down">&#9660;</button></div></div>' +
+    '<div class="m3field"><input id="key-' + id + '" type="password" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">' +
+    '<label for="key-' + id + '">' + (ready ? 'Paste a new API key to replace it' : 'API key') + '</label>' +
+    '<button class="m3eye" type="button" data-eye="' + id + '" aria-label="Show key">&#128065;</button></div>' +
+    '<div class="m3hint">Get a free key at ' + esc(AI_LINK[id]) + '. ' + esc(AI_NOTE[id]) + '</div>' +
+    '<div class="m3actions"><button class="m3tonal" type="button" data-test="' + id + '"' + (aiBusy[id] ? ' disabled' : '') + '>' + (aiBusy[id] ? 'Testing...' : 'Test API') + '</button>' +
+    (ready && st.source === 'admin' ? '<button class="m3text" type="button" data-del="' + id + '">Remove key</button>' : '') + '</div>' +
+    '<div class="m3result" id="res-' + id + '"></div>' +
+    (ready ? '<div class="m3sel"><label>Free model (chosen automatically)</label><select data-model="' + id + '">' + models + '</select></div>' : '') +
+    '</div>';
 }
 
 function aiRender() {
-  const w = aiWork;
-  $('aiMain').innerHTML = w.order.map((id) => '<option value="' + id + '"' + (id === w.provider ? ' selected' : '') + '>' + esc(aiLabel(id)) + '</option>').join('');
-  $('aiFall').checked = w.auto_fallback;
-  $('aiList').innerHTML = w.order.map((id, i) => {
-    const st = aiStat.find((x) => x.id === id) || {};
-    const c = w.config[id] || {};
-    const needsBase = id === 'ollama' || id === 'custom' || id === 'custom2';
-    const badge = st.usable ? '<span class="badge live">ready</span>'
-      : '<span class="badge ended">' + (st.hasKey || st.keyOptional ? 'finish set-up' : 'no key yet') + '</span>';
-    return '<div class="item" data-ai="' + id + '">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>' + (i + 1) + '. ' + esc(aiLabel(id)) + '</b>' + badge + '</div>' +
-      '<div><button class="sm ghost" type="button" data-aiup="' + id + '">&#9650;</button> <button class="sm ghost" type="button" data-aidown="' + id + '">&#9660;</button></div></div>' +
-      '<label class="f" style="display:flex;align-items:center;gap:12px"><input type="checkbox" data-aiena="' + id + '"' + (c.enabled !== false ? ' checked' : '') +
-      ' style="width:22px;height:22px;flex:none;accent-color:var(--gold)"><span>Use this AI</span></label>' +
-      '<label class="f">Model<input data-aimodel="' + id + '" value="' + esc(c.model || '') + '" placeholder="' + esc(st.model || 'model name') + '" autocapitalize="off" autocomplete="off"></label>' +
-      (needsBase ? '<label class="f">https address<input data-aibase="' + id + '" value="' + esc(c.base || '') + '" placeholder="https://your-server.example.com/v1" autocapitalize="off" autocomplete="off"></label>' : '') +
-      (id === 'custom' || id === 'custom2' ? '<label class="f">Name shown here<input data-ailabel="' + id + '" value="' + esc(c.label || '') + '" placeholder="' + esc(AI_NAMES[id]) + '"></label>' : '') +
-      '<div class="hint">' + esc(AI_HELP[id]) + (st.problem && !st.usable ? '<br><span style="color:var(--bad)">' + esc(st.problem) + '</span>' : '') + '</div>' +
-      '<div class="actions"><button class="sm ghost" type="button" data-aitest="' + id + '">Test</button><span class="meta" id="aitest-' + id + '"></span></div></div>';
-  }).join('');
+  if (aiOld) {
+    $('aiOld').classList.remove('hide');
+    $('aiRoot').classList.add('hide');
+    return;
+  }
+  $('aiOld').classList.add('hide');
+  $('aiRoot').classList.remove('hide');
+  const usable = aiSet.order.filter((id) => (aiStat.find((x) => x.id === id) || {}).usable);
+  $('aiMainSeg').innerHTML = usable.length
+    ? usable.map((id) => '<button type="button" data-main="' + id + '" class="' + (id === aiSet.provider ? 'on' : '') + '">' + esc(aiLabel(id)) + '</button>').join('')
+    : '<span class="m3hint" style="margin:8px 4px">Add a key below to choose a main AI.</span>';
+  $('aiFall').checked = aiSet.auto_fallback;
+  $('aiCards').innerHTML = aiSet.order.map(aiCardHtml).join('');
 }
 
 async function aiLoad() {
-  say($('aiSetMsg'), 'Loading...');
-  const { data } = await sb.from('ai_settings').select('*').eq('id', 1).maybeSingle();
+  const { data } = await sb.from('ai_settings').select('provider, auto_fallback, fallback_order').eq('id', 1).maybeSingle();
   const row = data || {};
-  const all = Object.keys(AI_NAMES);
-  const order = (Array.isArray(row.fallback_order) ? row.fallback_order : []).filter((x) => AI_NAMES[x]);
-  all.forEach((x) => { if (!order.includes(x)) order.push(x); });
-  aiWork = {
-    provider: AI_NAMES[row.provider] ? row.provider : 'gemini',
-    auto_fallback: row.auto_fallback !== false,
-    order,
-    config: (row.config && typeof row.config === 'object') ? JSON.parse(JSON.stringify(row.config)) : {},
-  };
-  aiDirty = false;
+  const order = (Array.isArray(row.fallback_order) ? row.fallback_order : []).filter((x) => AI_IDS.includes(x));
+  AI_IDS.forEach((x) => { if (!order.includes(x)) order.push(x); });
+  aiSet = { provider: AI_IDS.includes(row.provider) ? row.provider : 'gemini', auto_fallback: row.auto_fallback !== false, order };
   const ok = await aiStatus();
   aiRender();
-  say($('aiSetMsg'), ok ? '' : 'Could not reach the grading function. Deploy grade-multi in Supabase first.', ok ? '' : 'err');
+  if (!ok) snack('Could not reach the grading function.');
 }
 
-async function aiSave() {
-  const w = aiWork;
-  const config = {};
-  w.order.forEach((id) => {
-    const c = w.config[id] || {};
-    const o = {};
-    if (c.model && c.model.trim()) o.model = c.model.trim();
-    if (c.base && c.base.trim()) o.base = c.base.trim();
-    if (c.label && c.label.trim()) o.label = c.label.trim();
-    if (c.enabled === false) o.enabled = false;
-    if (Object.keys(o).length) config[id] = o;
-  });
-  const { error } = await sb.from('ai_settings').upsert({
-    id: 1, provider: w.provider, auto_fallback: w.auto_fallback, fallback_order: w.order, config,
-  });
-  if (error) return say($('aiSetMsg'), 'Could not save: ' + error.message, 'err');
-  aiDirty = false;
-  await aiStatus();
+async function aiSaveSettings() {
+  const { error } = await sb.from('ai_settings').upsert({ id: 1, provider: aiSet.provider, auto_fallback: aiSet.auto_fallback, fallback_order: aiSet.order });
+  snack(error ? 'Could not save: ' + error.message : 'Saved');
+}
+
+async function aiTest(id) {
+  const input = $('key-' + id);
+  const key = input ? input.value.trim() : '';
+  aiBusy[id] = true;
   aiRender();
-  say($('aiSetMsg'), 'AI settings saved.', 'ok');
+  const keep = $('key-' + id); if (keep) keep.value = key;
+  const out = $('res-' + id);
+  if (out) { out.className = 'm3result'; out.textContent = 'Checking the key and finding free models...'; }
+  const { data, error } = await sb.functions.invoke(GRADE_FN, { body: { action: 'test', provider: id, api_key: key || undefined } });
+  aiBusy[id] = false;
+  let okMsg = '', errMsg = '';
+  if (error) errMsg = 'Could not reach the grading function.';
+  else if (data && data.ok) okMsg = '\u2713 Works (' + (data.ms / 1000).toFixed(1) + ' s). Free model chosen: ' + data.model + '. ' + data.total + ' free model' + (data.total === 1 ? '' : 's') + ' found.';
+  else errMsg = (data && data.error) || 'Failed.';
+  await aiStatus();
+  if (okMsg && !aiSet.provider) aiSet.provider = id;
+  const usableNow = aiStat.find((x) => x.id === id);
+  if (okMsg && usableNow && !(aiStat.find((x) => x.id === aiSet.provider) || {}).usable) { aiSet.provider = id; aiSaveSettings(); }
+  aiRender();
+  const o2 = $('res-' + id);
+  if (o2) { o2.className = 'm3result ' + (okMsg ? 'good' : 'bad'); o2.textContent = okMsg || '\u2717 ' + errMsg; }
+  if (okMsg) snack('Key saved. ' + aiLabel(id) + ' is ready.');
 }
 
 (function aiWire() {
-  const touch = () => { aiDirty = true; };
-  $('aiMain').onchange = () => { aiWork.provider = $('aiMain').value; touch(); };
-  $('aiFall').onchange = () => { aiWork.auto_fallback = $('aiFall').checked; touch(); };
-  $('aiSave').onclick = aiSave;
-  $('aiCheck').onclick = async () => {
-    say($('aiSetMsg'), 'Checking...');
-    const ok = await aiStatus();
-    aiRender();
-    say($('aiSetMsg'), ok ? 'Keys checked.' : 'Could not reach the grading function.', ok ? 'ok' : 'err');
-  };
-  const cfg = (id) => (aiWork.config[id] = aiWork.config[id] || {});
-  $('aiList').addEventListener('input', (e) => {
-    const t = e.target;
-    if (t.dataset.aimodel) cfg(t.dataset.aimodel).model = t.value;
-    else if (t.dataset.aibase) cfg(t.dataset.aibase).base = t.value;
-    else if (t.dataset.ailabel) cfg(t.dataset.ailabel).label = t.value;
-    else return;
-    touch();
-  });
-  $('aiList').addEventListener('change', (e) => {
-    const t = e.target;
-    if (t.dataset.aiena) { cfg(t.dataset.aiena).enabled = t.checked; touch(); }
-  });
-  $('aiList').addEventListener('click', async (e) => {
-    const up = e.target.closest('[data-aiup]');
-    const down = e.target.closest('[data-aidown]');
-    const test = e.target.closest('[data-aitest]');
-    if (up || down) {
-      const id = (up || down).dataset.aiup || (up || down).dataset.aidown;
-      const o = aiWork.order;
-      const i = o.indexOf(id);
-      const j = up ? i - 1 : i + 1;
+  const root = $('tabAI');
+  root.addEventListener('click', async (e) => {
+    const t = e.target.closest('[data-test],[data-del],[data-up],[data-down],[data-main],[data-eye]');
+    if (!t) return;
+    if (t.dataset.test) return aiTest(t.dataset.test);
+    if (t.dataset.eye) { const i = $('key-' + t.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; return; }
+    if (t.dataset.main) { aiSet.provider = t.dataset.main; aiRender(); return aiSaveSettings(); }
+    if (t.dataset.up || t.dataset.down) {
+      const id = t.dataset.up || t.dataset.down;
+      const o = aiSet.order; const i = o.indexOf(id); const j = t.dataset.up ? i - 1 : i + 1;
       if (i < 0 || j < 0 || j >= o.length) return;
       o.splice(j, 0, o.splice(i, 1)[0]);
-      touch();
       aiRender();
-      return;
+      return aiSaveSettings();
     }
-    if (test) {
-      const id = test.dataset.aitest;
-      const out = $('aitest-' + id);
-      if (aiDirty) { out.textContent = 'Save the settings first, then test.'; return; }
-      out.textContent = 'Testing...';
-      test.disabled = true;
-      const { data, error } = await sb.functions.invoke(GRADE_FN, { body: { action: 'test', provider: id } });
-      test.disabled = false;
-      if (error) out.textContent = 'Could not reach the function.';
-      else if (data && data.ok) out.textContent = '\u2713 Works (' + (data.ms / 1000).toFixed(1) + ' s, ' + data.model + ')';
-      else out.textContent = '\u2717 ' + ((data && data.error) || 'Failed');
+    if (t.dataset.del) {
+      if (!confirm('Remove the saved key for ' + aiLabel(t.dataset.del) + '?')) return;
+      const { data, error } = await sb.functions.invoke(GRADE_FN, { body: { action: 'delete_key', provider: t.dataset.del } });
+      snack(error || !data || !data.ok ? 'Could not remove the key.' : 'Key removed.');
+      await aiStatus();
+      aiRender();
     }
   });
+  root.addEventListener('change', async (e) => {
+    if (e.target.id === 'aiFall') { aiSet.auto_fallback = e.target.checked; return aiSaveSettings(); }
+    if (e.target.dataset && e.target.dataset.model) {
+      const { data, error } = await sb.functions.invoke(GRADE_FN, { body: { action: 'set_model', provider: e.target.dataset.model, model: e.target.value } });
+      snack(error || !data || !data.ok ? 'Could not change the model.' : 'Model changed.');
+      await aiStatus();
+    }
+  });
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.id && e.target.id.startsWith('key-')) { e.preventDefault(); aiTest(e.target.id.slice(4)); }
+  });
 })();
+
+/* ---------- AI helper: "make 10 MCQs on ..." ---------- */
+let genItems = [];
+function genRender() {
+  const out = $('genOut');
+  if (!genItems.length) { out.innerHTML = ''; return; }
+  const nQ = genItems.filter((x) => x.type !== 'assignment').length;
+  out.innerHTML = genItems.map((it, i) => {
+    if (it.type === 'assignment') {
+      return '<div class="gitem"><b>Assignment' + (it.title ? ': ' + esc(it.title) : '') + '</b> <span class="meta">' + it.minutes + ' min</span>' +
+        '<div style="white-space:pre-wrap;margin:6px 0">' + esc(it.question) + '</div>' +
+        '<button class="sm" type="button" data-genasg="' + i + '">Create this assignment</button></div>';
+    }
+    const body = it.type === 'mcq'
+      ? '<ol type="A" style="margin:6px 0 0 18px;padding:0">' + it.options.map((o, k) => '<li' + (k === it.correct_index ? ' style="color:var(--ok);font-weight:700"' : '') + '>' + esc(o) + '</li>').join('') + '</ol>'
+      : '<div class="meta">Written &middot; ' + it.marks + ' marks</div>';
+    return '<label class="gitem"><input type="checkbox" data-gensel="' + i + '" checked style="width:20px;height:20px;flex:none;accent-color:var(--gold)">' +
+      '<div><b>' + (it.type === 'mcq' ? 'MCQ' : 'Written') + '</b> ' + esc(it.text) + body + '</div></label>';
+  }).join('') + (nQ ? '<button id="genAdd" class="full" type="button">Add the ticked questions to this quiz</button>' : '');
+}
+
+$('genBtn').onclick = async () => {
+  const prompt = $('genPrompt').value.trim();
+  if (prompt.length < 5) return say($('genMsg'), 'Tell the AI what to make, for example: 10 MCQs on photosynthesis for class 9.', 'err');
+  $('genBtn').disabled = true;
+  say($('genMsg'), 'The AI is writing... this can take up to a minute.');
+  genItems = []; genRender();
+  const { data, error } = await sb.functions.invoke(GRADE_FN, { body: { action: 'generate', prompt } });
+  $('genBtn').disabled = false;
+  let msg = error ? await fnError(error, data) : (data && data.error);
+  if (!msg && data && data.ok) {
+    genItems = data.items || [];
+    genRender();
+    return say($('genMsg'), 'Made ' + genItems.length + ' item(s) with ' + aiLabel(data.provider) + '. Untick any you do not want, then add them. Please read them before using.', 'ok');
+  }
+  if (/attempt_id is required|Unknown action/i.test(msg || '')) msg = 'The grading function is the old version. Open "AI settings" for the steps to update it.';
+  say($('genMsg'), msg || 'Failed.', 'err');
+};
+
+$('genOut').addEventListener('click', (e) => {
+  const asg = e.target.closest('[data-genasg]');
+  if (asg) { const it = genItems[Number(asg.dataset.genasg)]; return asgPrefill(it); }
+  if (e.target.id !== 'genAdd') return;
+  const picks = [...document.querySelectorAll('[data-gensel]')].filter((c) => c.checked).map((c) => genItems[Number(c.dataset.gensel)]);
+  if (!picks.length) return say($('genMsg'), 'Tick at least one question.', 'err');
+  // a blank starter card is replaced by the new questions
+  document.querySelectorAll('.qcard').forEach((c) => {
+    if (!c.querySelector('.qt').value.trim() && ![...c.querySelectorAll('.ot')].some((o) => o.value.trim())) c.remove();
+  });
+  picks.forEach((it) => {
+    if (it.type === 'mcq') addQ({ qtype: 'mcq', text: it.text, options: it.options, correct_index: it.correct_index, explanation: it.explanation, marks: 1 });
+    else addQ({ qtype: 'written', text: it.text, marks: it.marks, model_answer: it.model_answer, min_words: it.min_words, max_words: it.max_words });
+  });
+  renumber();
+  genItems = genItems.filter((x) => !picks.includes(x));
+  genRender();
+  say($('genMsg'), 'Added ' + picks.length + ' question(s) below. Check them, then press Save quiz.', 'ok');
+  $('qs').lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+/* ---------- Assignments ---------- */
+let asgList = [];
+let asgOpenId = null;
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const genCode = () => Array.from({ length: 6 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
+
+// Rich text from the student app: a list of runs { t: text, b, i, u, z: size }.
+function runsHtml(content, plain) {
+  if (!Array.isArray(content) || !content.length) return esc(plain || '') || '<i>Nothing written</i>';
+  return content.map((r) => {
+    const z = Math.max(10, Math.min(40, Number(r.z) || 16));
+    return '<span style="font-size:' + z + 'px;' + (r.b ? 'font-weight:800;' : '') + (r.i ? 'font-style:italic;' : '') + (r.u ? 'text-decoration:underline;' : '') + '">' + esc(r.t) + '</span>';
+  }).join('');
+}
+
+function asgPrefill(it) {
+  document.querySelector('.tabs button[data-tab=tabAsg]').click();
+  $('asgTitle').value = it.title || '';
+  $('asgQ').value = it.question || '';
+  $('asgMin').value = it.minutes || 30;
+  $('asgCode').value = '';
+  say($('asgMsg'), 'Filled in from the AI. Check it, choose auto-submit, then press Create assignment.', 'ok');
+  $('asgQ').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function asgSetupError(error) {
+  return /relation|does not exist|schema cache|Could not find/i.test(error.message)
+    ? 'Assignments are not set up yet. Run supabase-update-2.sql in the Supabase SQL Editor first.' : error.message;
+}
+
+async function asgLoad() {
+  const { data, error } = await sb.from('assignments').select('*').order('created_at', { ascending: false });
+  if (error) return say($('asgMsg'), asgSetupError(error), 'err');
+  asgList = data || [];
+  const ents = await sb.from('assignment_entries').select('assignment_id, submitted_at');
+  const cnt = {};
+  (ents.data || []).forEach((e) => { const c = cnt[e.assignment_id] = cnt[e.assignment_id] || { n: 0, s: 0 }; c.n++; if (e.submitted_at) c.s++; });
+  $('asgList').innerHTML = asgList.length ? asgList.map((a) => {
+    const c = cnt[a.id] || { n: 0, s: 0 };
+    return '<div class="item" data-a="' + a.id + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(a.title || 'Assignment') + '</b>' +
+      '<span class="badge ' + (a.status === 'open' ? 'live' : 'ended') + '">' + (a.status === 'open' ? 'open' : 'closed') + '</span></div>' +
+      '<div class="meta">Code <b style="letter-spacing:2px">' + esc(a.code) + '</b> &middot; ' + a.minutes + ' min &middot; ' + c.n + ' started, ' + c.s + ' submitted</div>' +
+      '<div style="white-space:pre-wrap;margin:8px 0;font-size:14px">' + esc(a.question.slice(0, 240)) + (a.question.length > 240 ? '...' : '') + '</div>' +
+      '<label class="f" style="display:flex;align-items:center;gap:12px;margin-top:6px"><input type="checkbox" data-asgauto="' + a.id + '"' + (a.auto_submit ? ' checked' : '') + ' style="width:22px;height:22px;flex:none;accent-color:var(--gold)"><span>Auto-submit when time ends</span></label>' +
+      '<div class="actions"><button class="sm" type="button" data-asgview="' + a.id + '">Answers</button>' +
+      '<button class="sm ghost" type="button" data-asgstat="' + a.id + '">' + (a.status === 'open' ? 'Close' : 'Open again') + '</button>' +
+      '<button class="sm danger" type="button" data-asgdel="' + a.id + '">Delete</button></div></div>';
+  }).join('') : '<div class="meta" style="margin:12px 4px">No assignments yet. Fill in the form above.</div>';
+  if (asgOpenId) asgShow(asgOpenId);
+}
+
+async function asgShow(id) {
+  asgOpenId = id;
+  const a = asgList.find((x) => x.id === id);
+  if (!a) return;
+  await sb.rpc('finalize_assignment', { p_assignment: id });
+  const { data, error } = await sb.from('assignment_entries').select('*').eq('assignment_id', id).order('student_name');
+  if (error) return say($('asgMsg'), error.message, 'err');
+  const rows = data || [];
+  const now = Date.now();
+  const pending = rows.filter((e) => !e.submitted_at).length;
+  let h = '<h2>Answers: ' + esc(a.title || a.code) + '</h2><div class="meta">' + rows.length + ' student(s). ' + pending + ' not submitted.</div>' +
+    '<div class="actions"><button class="sm" type="button" data-asgnow="' + id + '"' + (pending ? '' : ' disabled') + '>Submit all drafts now</button>' +
+    '<button class="sm ghost" type="button" data-asgprint="' + id + '">Download PDF</button><button class="sm ghost" type="button" data-asgclose="1">Close</button></div>';
+  h += rows.map((e) => {
+    const deadline = new Date(e.started_at).getTime() + a.minutes * 60000;
+    const late = e.submitted_at && new Date(e.submitted_at).getTime() > deadline + 20000;
+    const state = e.submitted_at ? ({ auto: 'Auto-submitted', teacher: 'Submitted by you', student: 'Submitted' }[e.submitted_how] || 'Submitted') + (late ? ' (late)' : '')
+      : (now > deadline ? 'Time over, not submitted' : 'Writing now');
+    return '<div class="item"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(e.student_name) + ' &middot; Roll ' + esc(e.roll_no) + (e.class_name ? ' &middot; ' + esc(e.class_name) : '') + '</b>' +
+      '<span class="badge ' + (e.submitted_at ? 'live' : 'ended') + '">' + esc(state) + '</span></div>' +
+      '<div class="meta">' + e.word_count + ' words &middot; last saved ' + new Date(e.updated_at).toLocaleTimeString() + '</div>' +
+      '<div class="tmtext" style="margin-top:8px">' + runsHtml(e.content, e.plain) + '</div></div>';
+  }).join('');
+  $('asgEntries').innerHTML = h;
+  $('asgEntries').dataset.rows = JSON.stringify(rows.map((e) => ({ n: e.student_name, r: e.roll_no, c: e.class_name, w: e.word_count, s: e.submitted_at, h: e.submitted_how, k: e.content, p: e.plain })));
+  $('asgEntries').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function asgPrint(id) {
+  const a = asgList.find((x) => x.id === id);
+  const rows = JSON.parse($('asgEntries').dataset.rows || '[]');
+  if (!a || !rows.length) return say($('asgMsg'), 'No answers to print.', 'err');
+  const pages = rows.map((e) => '<div class="page"><h1>' + esc(a.title || 'Assignment') + '</h1><div>' + esc(e.n) + ' &middot; Roll ' + esc(e.r) + (e.c ? ' &middot; ' + esc(e.c) : '') +
+    ' &middot; ' + e.w + ' words</div><p><b>' + esc(a.question) + '</b></p><div class="ans" style="white-space:pre-wrap">' + runsHtml(e.k, e.p) + '</div></div>').join('<div style="page-break-after:always"></div>');
+  const w = window.open('', '_blank');
+  if (!w) return say($('asgMsg'), 'Allow pop-ups for this site, then try again.', 'err');
+  const title = (a.title || 'Assignment').replace(/[\\/:*?"<>|]+/g, ' ').trim() + ' ' + new Date().toISOString().slice(0, 10);
+  const printer = '<scr' + 'ipt>window.onload=function(){setTimeout(function(){window.print();},400);};</scr' + 'ipt>';
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' + REPORT_CSS + '</style></head><body>' + pages + printer + '</body></html>');
+  w.document.close();
+}
+
+$('asgCreate').onclick = async () => {
+  const title = $('asgTitle').value.trim();
+  const question = $('asgQ').value.trim();
+  const minutes = parseInt($('asgMin').value, 10);
+  const code = ($('asgCode').value.trim() || genCode()).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  if (!question) return say($('asgMsg'), 'Write the assignment question.', 'err');
+  if (!(minutes >= 1 && minutes <= 600)) return say($('asgMsg'), 'Time limit must be between 1 and 600 minutes.', 'err');
+  if (code.length < 4) return say($('asgMsg'), 'The code needs at least 4 letters or numbers.', 'err');
+  const { error } = await sb.from('assignments').insert({ title, question, minutes, code, auto_submit: $('asgAuto').checked });
+  if (error) return say($('asgMsg'), /duplicate|unique/i.test(error.message) ? 'That code is already used. Use another code.' : asgSetupError(error), 'err');
+  say($('asgMsg'), 'Assignment created. Give students the code: ' + code, 'ok');
+  $('asgTitle').value = ''; $('asgQ').value = ''; $('asgCode').value = '';
+  asgLoad();
+};
+
+$('tabAsg').addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-asgview],[data-asgstat],[data-asgdel],[data-asgnow],[data-asgprint],[data-asgclose]');
+  if (!t) return;
+  if (t.dataset.asgview) return asgShow(t.dataset.asgview);
+  if (t.dataset.asgclose) { asgOpenId = null; $('asgEntries').innerHTML = ''; return; }
+  if (t.dataset.asgprint) return asgPrint(t.dataset.asgprint);
+  if (t.dataset.asgstat) {
+    const a = asgList.find((x) => x.id === t.dataset.asgstat);
+    await sb.from('assignments').update({ status: a.status === 'open' ? 'closed' : 'open' }).eq('id', a.id);
+    return asgLoad();
+  }
+  if (t.dataset.asgdel) {
+    const a = asgList.find((x) => x.id === t.dataset.asgdel);
+    if (!confirm('Delete "' + (a.title || a.code) + '" and all student answers for it?')) return;
+    await sb.from('assignments').delete().eq('id', a.id);
+    if (asgOpenId === a.id) { asgOpenId = null; $('asgEntries').innerHTML = ''; }
+    return asgLoad();
+  }
+  if (t.dataset.asgnow) {
+    if (!confirm('Mark every unsubmitted draft as submitted now?')) return;
+    await sb.from('assignment_entries').update({ submitted_at: new Date().toISOString(), submitted_how: 'teacher' }).eq('assignment_id', t.dataset.asgnow).is('submitted_at', null);
+    return asgShow(t.dataset.asgnow);
+  }
+});
+$('tabAsg').addEventListener('change', async (e) => {
+  if (e.target.dataset && e.target.dataset.asgauto) {
+    await sb.from('assignments').update({ auto_submit: e.target.checked }).eq('id', e.target.dataset.asgauto);
+    snack(e.target.checked ? 'Auto-submit is ON for this assignment.' : 'Auto-submit is OFF for this assignment.');
+    const a = asgList.find((x) => x.id === e.target.dataset.asgauto); if (a) a.auto_submit = e.target.checked;
+  }
+});
+
+
+$('aiRetry').onclick = aiLoad;
 
 $('aiBtn').onclick = async () => {
   const msg = $('aiMsg');
@@ -1664,5 +1940,6 @@ $('appHide').onclick = async () => {
 
 boot();
 </script>
+<div id="snack"></div>
 </body>
 </html>
