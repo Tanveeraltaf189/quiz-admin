@@ -2173,7 +2173,23 @@ $('asgEntries').addEventListener('click',async ev=>{
   finally{qsBusy=false;b.disabled=false;qsWorkerRender();}
 });
 $('qsAliasSave').onclick=async()=>{const c=$('qsCanonical').value.trim(),a=$('qsAlias').value.trim();if(!c||!a)return say($('qsAliasStatus'),'Enter both class names.','err');const r=await sb.rpc('qs_add_class_alias',{p_canonical:c,p_alias:a});say($('qsAliasStatus'),r.error?r.error.message:'Alias saved.',r.error?'err':'ok')};
-$('qsSendNotice').onclick=async()=>{const cls=$('qsNoticeClass').value.trim(),msg=$('asgNotice').value.trim();if(!cls||!msg)return say($('qsNoticeStatus'),'Class and message required.','err');if(!confirm('Send only to profiles matching '+cls+'? No code will be appended.'))return;const {data,error}=await sb.functions.invoke('qs-push',{body:{action:'send',class_name:cls,message:msg}});if(error||!data?.ok)return say($('qsNoticeStatus'),data?.error||error?.message||'Notification failed.','err');say($('qsNoticeStatus'),'Inbox saved. Push accepted: '+data.accepted+'; failed: '+data.failed,'ok');};
+$('qsSendNotice').onclick=async()=>{
+ const btn=$('qsSendNotice'),status=$('qsNoticeStatus'),cls=$('qsNoticeClass').value.trim(),msg=$('asgNotice').value.trim();
+ if(btn.disabled)return;
+ if(!cls||cls.length>120||!msg||msg.length>2000)return say(status,'Enter a class (max 120 characters) and message (max 2000 characters).','err');
+ if(!confirm('Send inbox notification only to profiles matching '+cls+'?'))return;
+ btn.disabled=true; say(status,'Sending notification…');
+ try{
+ const {data:session,error:authError}=await sb.auth.getSession();
+ if(authError||!session?.session)throw Error('Please sign out and sign in again.');
+ const {data:key,error:keyError}=await sb.rpc('qs_class_key',{p:cls});
+ if(keyError||!key)throw Error('Could not validate class: '+(keyError?.message||'Invalid class'));
+ const {data,error}=await sb.from('qs_notices').insert({class_name:cls,message:msg}).select('id').single();
+ if(error)throw Error(error.message);
+ if(!data?.id)throw Error('Save could not be confirmed. Check before retrying.');
+ say(status,'Notification saved to student inbox. Students receive it on their next inbox check.','ok');
+ }catch(e){say(status,'Notification not confirmed: '+e.message,'err');}finally{btn.disabled=false;}
+};
 </script>
 <div id="snack"></div>
 
