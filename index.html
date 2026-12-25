@@ -327,7 +327,7 @@ html{background:radial-gradient(ellipse at 5% 0%,var(--glow1,#9a72d644),transpar
 
     <!-- ASSIGNMENTS -->
     <div id="tabAsg" class="hide">
-      <details class="qs-fold" open><summary>Create assignment</summary>
+      <details class="qs-fold"><summary>Create assignment</summary>
       <label class="f">Title (optional)<input id="asgTitle" type="text" placeholder="e.g. My hero"></label>
       <label class="f">Question<textarea id="asgQ" rows="5" placeholder="Write the question the students will answer"></textarea></label>
       <div class="row">
@@ -338,11 +338,10 @@ html{background:radial-gradient(ellipse at 5% 0%,var(--glow1,#9a72d644),transpar
         <input id="asgAuto" type="checkbox" style="width:24px;height:24px;flex:none;accent-color:var(--gold)">
         <span>Auto-submit when the time ends</span>
       </label>
-      <details class="qs-fold"><summary>Class and marks</summary><label class="f">Designed for class (type any name or abbreviation)<input id="asgTarget" list="qsClassOptions" placeholder="e.g. BSCSM"><datalist id="qsClassOptions"></datalist></label><label class="f">Maximum marks<input id="asgMax" type="number" min="1" max="1000" value="100"></label><p class="hint">The private assignment code grants access. Class is a label; no student enrollment required.</p></details><label class="f">AI grading prompt (saved with assignment)<textarea id="asgRubric" rows="5" placeholder="Grading criteria and marking instructions"></textarea></label><button id="asgCancelEdit" type="button" class="ghost hide">Cancel edit / duplicate</button><button id="asgCreate" class="full" type="button">Create privately — no notification</button><div id="asgMsg" class="msg"></div>
+      <details class="qs-fold"><summary>Class and marks</summary><label class="f">Designed for class (type any name or abbreviation)<input id="asgTarget" list="qsClassOptions" placeholder="e.g. BSCSM"><datalist id="qsClassOptions"></datalist></label><label class="f">Maximum marks<input id="asgMax" type="number" min="1" max="1000" value="100"></label><p class="hint">The private assignment code grants access. Class is a label; no student enrollment required.</p></details><section class="reviewpanel"><h3>AI grading for this assignment</h3><label class="f">Grading prompt<textarea id="asgRubric" rows="5" placeholder="Paste your complete grading instructions here"></textarea></label><p class="hint">Saved with this assignment. Individual AI grade and Grade All use these instructions automatically.</p></section><button id="asgCancelEdit" type="button" class="ghost hide">Cancel edit / duplicate</button><button id="asgCreate" class="full" type="button">Create privately — no notification</button><div id="asgMsg" class="msg"></div>
       <p class="hint">Students can leave the app while they work. There are no violations and no screen pinning. They write with the app's own keyboard (the phone keyboard and paste are off) and can use bold, italic, underline and text size.</p>
-      </details><details class="qs-fold"><summary>Optional class notification</summary><label class="f">Recipient class (required)<input id="qsNoticeClass" list="qsClassOptions" placeholder="BSCSM"></label><label class="f">Custom message<textarea id="asgNotice" rows="3"></textarea></label><button id="qsSendNotice" type="button">Send notification</button><div class="meta" id="qsNoticeStatus"></div><details class="qs-fold"><summary>Class aliases (optional)</summary><p class="hint">BSCSM and BSHND examples are recognized automatically. Link other full names to their abbreviations once; no student list is required.</p><label class="f">Canonical class name or abbreviation<input id="qsCanonical" placeholder="e.g. BSITM"></label><label class="f">Equivalent profile class<input id="qsAlias" placeholder="e.g. BS Information Technology Morning"></label><button id="qsAliasSave" type="button" class="ghost">Save class alias</button><div class="meta" id="qsAliasStatus"></div></details></details><details class="qs-fold"><summary>AI grading settings</summary><div class="reviewpanel"><h2>Assignment review studio</h2><p class="hint">Review AI marks, accept or return submissions, and release scores to students.</p><div class="row"><label class="f">Provider<select id="rvProvider"><option value="gemini">Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option></select></label><label class="f">Maximum marks<input id="rvMax" type="number" min="1" max="1000" value="100"></label></div><label class="f">API key (optional when server grading is configured)<input id="rvKey" type="password" autocomplete="off"></label><div class="actions"><button id="rvModels" type="button">Fetch models</button><button id="rvSaveKey" type="button" class="ghost">Save API key</button><button id="rvServerSave" type="button" class="ghost">Save to AI settings (all devices)</button><button id="rvForgetKey" type="button" class="ghost">Forget saved key</button></div><label class="f">Model<select id="rvModel"></select></label><label class="f">Assignment-specific grading instructions<textarea id="rvPrompt" rows="4">Assess accuracy, completeness, understanding and clarity. Give fair marks and actionable feedback.</textarea></label><button id="qsSaveRubric" type="button" class="ghost">Save prompt for open assignment</button><section class="qs-model-panel"><h3>Parallel assignment grading</h3><p class="hint">Choose up to four saved AI models. Each worker grades a different answer using the same rubric. AI marks stay drafts until teacher review.</p><div class="qs-tools"><button id="qsLoadModels" type="button">Load all configured models</button><button id="qsDefaultModels" type="button" class="ghost">Select one per provider</button><button id="qsAddWorker" type="button" class="ghost">Add current model</button></div><div id="qsWorkers"></div><div id="qsModelCatalog" class="qs-model-catalog"></div><p class="hint">Provider rate limits apply. Student names and roll numbers are not included in the grading request; the answer itself is sent to the selected providers.</p></section><div id="rvMsg" class="msg"></div></div></details><h2>Your assignments</h2>
+      </details><details class="qs-fold"><summary>Optional class notification</summary><label class="f">Recipient class (required)<input id="qsNoticeClass" list="qsClassOptions" placeholder="BSCSM"></label><label class="f">Custom message<textarea id="asgNotice" rows="3"></textarea></label><button id="qsSendNotice" type="button">Send notification</button><div class="meta" id="qsNoticeStatus"></div><details class="qs-fold"><summary>Class aliases (optional)</summary><p class="hint">BSCSM and BSHND examples are recognized automatically. Link other full names to their abbreviations once; no student list is required.</p><label class="f">Canonical class name or abbreviation<input id="qsCanonical" placeholder="e.g. BSITM"></label><label class="f">Equivalent profile class<input id="qsAlias" placeholder="e.g. BS Information Technology Morning"></label><button id="qsAliasSave" type="button" class="ghost">Save class alias</button><div class="meta" id="qsAliasStatus"></div></details></details><div id="qsAssignmentParking" hidden><details class="qs-fold" id="qsAssignmentAI"><summary>AI grading for this assignment</summary><div class="reviewpanel"><h2>Assignment review studio</h2><p class="hint">Review AI marks, accept or return submissions, and release scores to students.</p><div class="row"><label class="f">Provider<select id="rvProvider"><option value="gemini">Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option></select></label><label class="f">Maximum marks<input id="rvMax" type="number" min="1" max="1000" value="100"></label></div><label class="f">API key (optional when server grading is configured)<input id="rvKey" type="password" autocomplete="off"></label><div class="actions"><button id="rvModels" type="button">Fetch models</button><button id="rvSaveKey" type="button" class="ghost">Save API key</button><button id="rvServerSave" type="button" class="ghost">Save to AI settings (all devices)</button><button id="rvForgetKey" type="button" class="ghost">Forget saved key</button></div><label class="f">Model<select id="rvModel"></select></label><label class="f">Assignment-specific grading instructions<textarea id="rvPrompt" rows="4">Assess accuracy, completeness, understanding and clarity. Give fair marks and actionable feedback.</textarea></label><button id="qsSaveRubric" type="button" class="ghost">Save prompt for open assignment</button><section class="qs-model-panel"><h3>Parallel assignment grading</h3><p class="hint">Choose up to four saved AI models. Each worker grades a different answer using the same rubric. AI marks stay drafts until teacher review.</p><div class="qs-tools"><button id="qsLoadModels" type="button">Load all configured models</button><button id="qsDefaultModels" type="button" class="ghost">Select one per provider</button><button id="qsAddWorker" type="button" class="ghost">Add current model</button></div><div id="qsWorkers"></div><div id="qsModelCatalog" class="qs-model-catalog"></div><p class="hint">Provider rate limits apply. Student names and roll numbers are not included in the grading request; the answer itself is sent to the selected providers.</p></section><div id="rvMsg" class="msg"></div></div></details><div id="asgEntries"></div></div><h2>Your assignments</h2>
       <div id="asgList"></div>
-      <div id="asgEntries"></div>
     </div>
 
     <!-- APP UPDATE -->
@@ -1606,24 +1605,28 @@ async function asgLoad() {
   const ents = await sb.from('assignment_entries').select('assignment_id, submitted_at');
   const cnt = {};
   (ents.data || []).forEach((e) => { const c = cnt[e.assignment_id] = cnt[e.assignment_id] || { n: 0, s: 0 }; c.n++; if (e.submitted_at) c.s++; });
+  const expanded=new Set([...$('asgList').querySelectorAll('details[data-a][open]')].map(x=>x.dataset.a));
+  $('qsAssignmentParking').append($('qsAssignmentAI'),$('asgEntries'));
   $('asgList').innerHTML = asgList.length ? asgList.map((a) => {
     const c = cnt[a.id] || { n: 0, s: 0 };
-    return '<div class="item" data-a="' + a.id + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(a.title || 'Assignment') + '</b>' +
-      '<span class="badge ' + (a.status === 'open' ? 'live' : 'ended') + '">' + (a.status === 'open' ? 'open' : 'closed') + '</span></div>' +
+    return '<details class="item qs-fold" data-a="' + a.id + '" '+(expanded.has(a.id)?'open':'')+'><summary><b>' + esc(a.title || 'Assignment '+a.code) + '</b></summary>' +
+      '<div class="meta">'+esc(a.status)+'</div>' +
       '<div class="meta">Code <b style="letter-spacing:2px">' + esc(a.code) + '</b> &middot; ' + a.minutes + ' min &middot; Class: ' + esc(a.target_class || 'Not specified') + ' &middot; ' + c.n + ' started, ' + c.s + ' submitted</div>' +
-      '<div style="white-space:pre-wrap;margin:8px 0;font-size:14px">' + esc(a.question.slice(0, 240)) + (a.question.length > 240 ? '...' : '') + '</div>' +
+      '<div style="white-space:pre-wrap;margin:8px 0;font-size:14px">' + esc(a.question) + '</div>' +
       '<label class="f" style="display:flex;align-items:center;gap:12px;margin-top:6px"><input type="checkbox" data-asgauto="' + a.id + '"' + (a.auto_submit ? ' checked' : '') + ' style="width:22px;height:22px;flex:none;accent-color:var(--gold)"><span>Auto-submit when time ends</span></label>' +
       '<div class="actions"><button class="sm" type="button" data-asgview="' + a.id + '">Answers</button>' +
       '<button class="sm ghost" type="button" data-asgedit="' + a.id + '">Edit</button><button class="sm ghost" type="button" data-asgcopy="' + a.id + '">Duplicate</button><button class="sm ghost" type="button" data-asgstat="' + a.id + '">' + (a.status === 'open' ? 'Close' : 'Open again') + '</button>' +
-      '<button class="sm danger" type="button" data-asgdel="' + a.id + '">Delete</button></div></div>';
+      '<button class="sm danger" type="button" data-asgdel="' + a.id + '">Delete</button></div><div data-qs-assignment-slot></div></details>';
   }).join('') : '<div class="meta" style="margin:12px 4px">No assignments yet. Fill in the form above.</div>';
-  if (asgOpenId) asgShow(asgOpenId);
+  if (asgOpenId&&asgList.some(a=>a.id===asgOpenId)) asgShow(asgOpenId);
 }
 
+$('asgList').addEventListener('toggle',e=>{const card=e.target;if(!card.matches('details[data-a]')||!card.open||qsBusy)return;if(asgOpenId!==card.dataset.a)asgShow(card.dataset.a);},true);
 async function asgShow(id) {
   if(qsBusy&&asgOpenId!==id)return snack('Finish the current grading operation first.');
   const changed=asgOpenId!==id;if(changed){qsExpanded=null;qsSearch='';qsFilter='';qsResultOpen=false;}
   asgOpenId=id;const a=asgList.find(x=>x.id===id);if(!a)return;
+  const card=[...$('asgList').querySelectorAll('details[data-a]')].find(x=>x.dataset.a===id);if(!card)return;card.open=true;card.querySelector('[data-qs-assignment-slot]').append($('qsAssignmentAI'),$('asgEntries'));
   await sb.rpc('finalize_assignment',{p_assignment:id});
   const {data,error}=await sb.rpc('qs_admin_answers',{p_assignment:id});
   if(error)return say($('asgMsg'),error.message,'err');
@@ -1665,7 +1668,7 @@ $('tabAsg').addEventListener('click', async (e) => {
   if(qsBusy)return snack('Finish the current grading operation first.');
   if(t.dataset.asgedit||t.dataset.asgcopy){const a=asgList.find(x=>x.id===(t.dataset.asgedit||t.dataset.asgcopy));if(a)qsEditAssignment(a,!!t.dataset.asgcopy);return;}
   if (t.dataset.asgview) return asgShow(t.dataset.asgview);
-  if (t.dataset.asgclose) { if(qsBusy)return snack('Grading in progress.'); asgOpenId = null; $('asgEntries').innerHTML = ''; return; }
+  if (t.dataset.asgclose) { if(qsBusy)return snack('Grading in progress.'); const card=t.closest('details[data-a]');$('qsAssignmentParking').append($('qsAssignmentAI'),$('asgEntries'));asgOpenId = null;rvAssignment=null;$('asgEntries').innerHTML = '';if(card)card.open=false;return; }
   if (t.dataset.asgprint) return asgPrint(t.dataset.asgprint);
   if (t.dataset.asgstat) {
     const a = asgList.find((x) => x.id === t.dataset.asgstat);
@@ -1676,7 +1679,7 @@ $('tabAsg').addEventListener('click', async (e) => {
     const a = asgList.find((x) => x.id === t.dataset.asgdel);
     if (!confirm('Delete "' + (a.title || a.code) + '" and all student answers for it?')) return;
     await sb.from('assignments').delete().eq('id', a.id);
-    if (asgOpenId === a.id) { asgOpenId = null; $('asgEntries').innerHTML = ''; }
+    if (asgOpenId === a.id) { $('qsAssignmentParking').append($('qsAssignmentAI'),$('asgEntries'));asgOpenId = null;rvAssignment=null;$('asgEntries').innerHTML = ''; }
     return asgLoad();
   }
   if (t.dataset.asgnow) {
