@@ -1600,6 +1600,12 @@ function asgSetupError(error) {
     ? 'Assignments are not set up yet. Run supabase-update-2.sql in the Supabase SQL Editor first.' : error.message;
 }
 
+function qsAssignmentFolders(rows,render){
+ const groups=new Map([['',[]],...classes.map(c=>[c.name,[]])]);
+ for(const a of rows){const n=(a.target_class||'').trim();const k=[...groups.keys()].find(x=>x.toLowerCase()===n.toLowerCase())??n;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a);}
+ return [...groups].map(([n,items],i)=>'<details class="item qs-fold"><summary><b>'+esc(n||'General assignments')+'</b> · '+items.length+'</summary><button type="button" class="sm ghost" data-folder-create="'+esc(n)+'">Create assignment</button>'+items.map(render).join('')+'</details>').join('');
+}
+$('asgList').addEventListener('click',e=>{const b=e.target.closest('[data-folder-create]');if(!b||qsBusy)return;if(($('asgTitle').value||$('asgQ').value)&&!confirm('Discard current form edits?'))return;qsResetEditor();$('asgTarget').value=b.dataset.folderCreate;$('asgTitle').closest('details').open=true;$('asgTitle').focus();});
 async function asgLoad() {
   const { data, error } = await sb.from('assignments').select('*').order('created_at', { ascending: false });
   if (error) return say($('asgMsg'), asgSetupError(error), 'err');
@@ -1609,7 +1615,7 @@ async function asgLoad() {
   (ents.data || []).forEach((e) => { const c = cnt[e.assignment_id] = cnt[e.assignment_id] || { n: 0, s: 0 }; c.n++; if (e.submitted_at) c.s++; });
   const expanded=new Set([...$('asgList').querySelectorAll('details[data-a][open]')].map(x=>x.dataset.a));
   $('qsAssignmentParking').append($('qsAssignmentAI'),$('asgEntries'));
-  $('asgList').innerHTML = asgList.length ? asgList.map((a) => {
+  $('asgList').innerHTML = qsAssignmentFolders(asgList, (a) => {
     const c = cnt[a.id] || { n: 0, s: 0 };
     return '<details class="item qs-fold" data-a="' + a.id + '" '+(expanded.has(a.id)?'open':'')+'><summary><b>' + esc(a.title || 'Assignment '+a.code) + '</b></summary>' +
       '<div class="meta">'+esc(a.status)+'</div>' +
@@ -1619,7 +1625,7 @@ async function asgLoad() {
       '<div class="actions"><button class="sm" type="button" data-asgview="' + a.id + '">Answers</button>' +
       '<button class="sm ghost" type="button" data-asgedit="' + a.id + '">Edit</button><button class="sm ghost" type="button" data-asgcopy="' + a.id + '">Duplicate</button><button class="sm ghost" type="button" data-asgstat="' + a.id + '">' + (a.status === 'open' ? 'Close' : 'Open again') + '</button>' +
       '<button class="sm danger" type="button" data-asgdel="' + a.id + '">Delete</button></div><div data-qs-assignment-slot></div></details>';
-  }).join('') : '<div class="meta" style="margin:12px 4px">No assignments yet. Fill in the form above.</div>';
+  });
   if (asgOpenId&&asgList.some(a=>a.id===asgOpenId)) asgShow(asgOpenId);
 }
 
