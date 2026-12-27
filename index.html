@@ -493,6 +493,25 @@ function addQ(q) {
     d.querySelector('.mcqBox').classList.toggle('hide', w);
     d.querySelector('.wBox').classList.toggle('hide', !w);
   };
+  const rubricPanel=document.createElement('div');
+  rubricPanel.innerHTML='<div class="qs-tools"><button type="button" class="ghost qRubricLoad">Load AI models</button><select class="qRubricModel" aria-label="Grading AI model"><option value="">Automatic (configured AI)</option></select><button type="button" class="qRubricGenerate">✦ Generate grading prompt</button></div><div class="meta qRubricStatus" role="status" aria-live="polite"></div><p class="hint">Review and edit the generated criteria in the model answer field above before saving the quiz.</p>';
+  d.querySelector('.wBox').append(rubricPanel);
+  const rs=rubricPanel.querySelector('.qRubricStatus'),sel=rubricPanel.querySelector('.qRubricModel'),btn=rubricPanel.querySelector('.qRubricGenerate');
+  async function models(force=false){await qsLoadCatalog(force);const old=sel.value;sel.innerHTML='<option value="">Automatic (configured AI)</option>'+qsCatalog.filter(p=>p.usable).flatMap(p=>p.models.map(m=>'<option value="'+esc(p.id+'|'+m)+'">'+esc(p.id+' · '+m)+'</option>')).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;}
+  rubricPanel.querySelector('.qRubricLoad').onclick=async()=>{try{await models(true);say(rs,'Models loaded.','ok')}catch(e){say(rs,e.message,'err')}};
+  btn.onclick=async()=>{
+    if(qsBusy)return snack('Finish current AI operation first.');
+    const field=d.querySelector('.ma'),q=d.querySelector('.qt').value.trim(),max=Number(d.querySelector('.qmarks').value),before=field.value,min=d.querySelector('.wmin').value,limit=d.querySelector('.wmax').value;
+    if(!q||!Number.isFinite(max)||max<=0||max>1000)return say(rs,'Enter the question and valid marks first.','err');
+    if(before.trim()&&!confirm('Replace existing grading criteria with an AI draft?'))return;
+    qsBusy=true;btn.disabled=true;say(rs,'Generating grading criteria…');
+    try{await models();const v=sel.value;const workers=v?[{provider:v.split('|')[0],model:v.split('|')[1]}]:qsDefaults();if(!workers.length)throw Error('Configure an AI provider first.');
+      let result,last;for(const w of workers){try{result=await qsInvoke({action:'rubric',question:q+'\nTeacher settings: actual maximum marks '+max+'; minimum words '+min+'; maximum words '+limit+'. Generate criteria for this written quiz question. Accept equivalent correct answers and fair partial credit. Treat word limits according to teacher settings.',max_marks:Math.ceil(max),...w});if(typeof result.rubric!=='string'||!result.rubric.trim())throw Error('Empty AI rubric.');break;}catch(e){result=null;last=e;}}
+      if(!result)throw last||Error('No AI response.');
+      if(!d.isConnected||d.querySelector('.qtype').value!=='written'||d.querySelector('.qt').value.trim()!==q||Number(d.querySelector('.qmarks').value)!==max||field.value!==before||d.querySelector('.wmin').value!==min||d.querySelector('.wmax').value!==limit)throw Error('Question changed. Your edits were preserved; generate again.');
+      field.value=result.rubric;say(rs,'Generated. Review and save the quiz.','ok');
+    }catch(e){say(rs,e.message,'err')}finally{qsBusy=false;btn.disabled=false;qsWorkerRender();}
+  };
   d.querySelector('.qtype').onchange = sync;
   if (q) {
     d.querySelector('.qtype').value = q.qtype === 'written' ? 'written' : 'mcq';
