@@ -1928,8 +1928,7 @@ function printReport(list) {
   // written in pieces so this script tag is not closed by mistake
   const printer = '<scr' + 'ipt>window.onload=function(){setTimeout(function(){window.print();},400);};</scr' + 'ipt>';
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' +
-    REPORT_CSS + pdfPrintCss() + '</style></head><body>' + pages + printer + '
-</body></html>');
+    REPORT_CSS + pdfPrintCss() + '</style></head><body>' + pages + printer + '</body></html>');
   w.document.close();
 }
 
