@@ -1928,23 +1928,7 @@ function printReport(list) {
   // written in pieces so this script tag is not closed by mistake
   const printer = '<scr' + 'ipt>window.onload=function(){setTimeout(function(){window.print();},400);};</scr' + 'ipt>';
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' +
-    REPORT_CSS + pdfPrintCss() + '</style></head><body>' + pages + printer + '<style>
-#qsWaterToggle{margin:6px 10px 12px;min-height:36px;font-size:12px}
-#app.qs-water #qsRail .tabs button{position:relative;isolation:isolate;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--gold) 12%,var(--card,#18251f)),var(--card,#18251f));box-shadow:inset 0 1px 0 #ffffff44,0 4px 12px #00000019;color:var(--text);transition:box-shadow .25s,border-color .25s}
-#app.qs-water #qsRail .tabs button.on{border-color:var(--gold);box-shadow:inset 0 1px 0 #ffffff66,0 0 15px color-mix(in srgb,var(--gold) 24%,transparent)}
-#qsRail .qs-liquid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.8}
-#app.qs-water #qsRail .tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-</style>
-<script>
-(()=>{const app=document.getElementById('app'),rail=document.getElementById('qsRail');if(!app||!rail)return;const toggle=document.createElement('button');toggle.id='qsWaterToggle';toggle.type='button';toggle.className='ghost sm';rail.append(toggle);let enabled=true;try{enabled=localStorage.getItem('qs-liquid-mode')!=='off'}catch{}const reduce=matchMedia('(prefers-reduced-motion: reduce)');const states=[];let raf=0;
-function mode(){app.classList.toggle('qs-water',enabled);toggle.textContent='Liquid glass: '+(enabled?'On':'Off');toggle.setAttribute('aria-pressed',String(enabled));for(const s of states)s.c.hidden=!enabled;if(enabled&&!raf&&!reduce.matches)raf=requestAnimationFrame(draw);if(!enabled&&raf){cancelAnimationFrame(raf);raf=0;}}
-toggle.onclick=()=>{enabled=!enabled;try{localStorage.setItem('qs-liquid-mode',enabled?'on':'off')}catch{}mode()};
-for(const b of rail.querySelectorAll('.tabs button')){const c=document.createElement('canvas');c.className='qs-liquid';c.setAttribute('aria-hidden','true');b.prepend(c);const s={b,c,g:c.getContext('2d'),waves:[],x:.5,hover:false,last:0};states.push(s);function disturb(e,power){if(!enabled||reduce.matches)return;const r=b.getBoundingClientRect();if(!r.width)return;s.x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));s.waves.push({x:s.x,t:performance.now(),power});if(s.waves.length>7)s.waves.shift();}
-b.addEventListener('pointerenter',e=>{s.hover=true;disturb(e,4)});b.addEventListener('pointerleave',()=>s.hover=false);b.addEventListener('pointermove',e=>{if(performance.now()-s.last>85){s.last=performance.now();disturb(e,3)}});b.addEventListener('pointerdown',e=>disturb(e,13));}
-function draw(now){raf=0;if(!enabled||reduce.matches)return;for(const s of states){const {b,c,g}=s;if(!g)continue;const w=b.clientWidth,h=b.clientHeight;if(!w||!h)continue;const d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);const color=getComputedStyle(b).getPropertyValue('--gold').trim()||'#60bda5';s.waves=s.waves.filter(v=>now-v.t<1500);const active=b.classList.contains('on');const level=h*(active?.48:.73);function surface(x){let y=level+Math.sin(x/w*7+now/950)*2+Math.sin(x/w*13-now/1250)*1.4;for(const v of s.waves){const age=(now-v.t)/1000,dist=Math.abs(x/w-v.x);y+=Math.sin(dist*24-age*13)*v.power*Math.exp(-age*3-dist*2)}return y;}g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=3)g.lineTo(x,surface(x));g.lineTo(w,h);g.closePath();const fill=g.createLinearGradient(0,level,0,h);fill.addColorStop(0,color);fill.addColorStop(1,'transparent');g.globalAlpha=active?.32:.18;g.fillStyle=fill;g.fill();g.globalAlpha=.65;g.beginPath();for(let x=0;x<=w;x+=3){if(x===0)g.moveTo(x,surface(x));else g.lineTo(x,surface(x))}g.strokeStyle=color;g.lineWidth=1.2;g.stroke();g.globalAlpha=.35;g.translate(0,2);g.strokeStyle='#ffffff';g.lineWidth=.7;g.stroke();g.globalAlpha=1;}raf=requestAnimationFrame(draw)}
-reduce.addEventListener?.('change',()=>{if(raf)cancelAnimationFrame(raf);raf=0;for(const s of states)s.g?.clearRect(0,0,s.c.width,s.c.height);mode()});mode();
-})();
-</script>
+    REPORT_CSS + pdfPrintCss() + '</style></head><body>' + pages + printer + '
 </body></html>');
   w.document.close();
 }
