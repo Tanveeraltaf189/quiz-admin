@@ -198,7 +198,7 @@ html{background:radial-gradient(ellipse at 5% 0%,var(--glow1,#9a72d644),transpar
     <button data-tab="tabApp">App update</button>
     <button data-tab="tabAI">AI settings</button>
     <button data-tab="tabAsg">Assignments</button>
-    <button data-tab="tabCls">Classes</button>
+    <button data-tab="tabCls">Classes</button><button data-tab="tabArchive">Student Archive</button>
   </nav></aside>
 
   <main class="wrap">
@@ -309,7 +309,7 @@ html{background:radial-gradient(ellipse at 5% 0%,var(--glow1,#9a72d644),transpar
     </div>
 
     <!-- AI SETTINGS (Material 3) -->
-    <div id="tabAI" class="hide">
+    <div id="tabArchive" class="hide"><h2>Student Archive & Analytics</h2><p class="hint">Permanent records, including cleared results and deleted assessments.</p><button id="arcRefresh" type="button">Refresh archive</button><p id="arcStatus" role="status"></p><input id="arcSearch" placeholder="Search name, initials, roll number or class"><div id="arcStudents"></div><div id="arcDetail"></div></div><div id="tabAI" class="hide">
       <div id="aiOld" class="m3card hide">
         <div class="m3name">One step needed</div>
         <div class="m3hint" style="font-size:14px">The AI function in Supabase is still the old version. Open Supabase, then Edge Functions, then <b>grade-multi</b>, then Code. Replace everything with the new <b>grade-multi.ts</b> file and press Deploy. Then press the button below.</div>
@@ -436,14 +436,29 @@ $('out').onclick = async () => { await sb.auth.signOut(); show('login'); };
 document.querySelectorAll('.tabs button').forEach((b) => {
   b.onclick = () => {
     document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
-    ['tabNew', 'tabList', 'tabRes', 'tabApp', 'tabAI', 'tabAsg', 'tabCls'].forEach((t) => $(t).classList.toggle('hide', t !== b.dataset.tab));
+    ['tabNew', 'tabList', 'tabRes', 'tabApp', 'tabAI', 'tabAsg', 'tabCls', 'tabArchive'].forEach((t) => $(t).classList.toggle('hide', t !== b.dataset.tab));
     if (b.dataset.tab === 'tabList') loadQuizzes();
     if (b.dataset.tab === 'tabRes') loadResultQuizzes();
+    if (b.dataset.tab === 'tabArchive') archiveLoad();
     if (b.dataset.tab === 'tabApp') loadAppCfg();
     if (b.dataset.tab === 'tabAI') aiLoad();
     if (b.dataset.tab === 'tabAsg') asgLoad();
   };
 });
+
+let arcRecords=[],arcSelected='',arcMode='attempts',arcLoading=false;
+async function archiveLoad(){
+ if(arcLoading)return;arcLoading=true;const status=$('arcStatus');status.textContent='Loading permanent archive…';
+ try{const map=new Map();let last=0;for(;;){const {data,error}=await sb.from('qs_student_archive').select('source_table,source_id,revision,operation,snapshot').gt('revision',last).order('revision').limit(250);if(error)throw error;if(!data.length)break;for(const x of data){map.set(x.source_table+':'+x.source_id,x);last=x.revision;}}
+ const lookup=(t,id)=>map.get(t+':'+id)?.snapshot||{};
+ arcRecords=[...map.values()].filter(x=>['attempts','assignment_entries'].includes(x.source_table)&&x.snapshot.submitted_at).map(x=>{const a=x.snapshot,q=x.source_table==='attempts',p=lookup(q?'quizzes':'assignments',q?a.quiz_id:a.assignment_id),cls=q?lookup('classes',p.class_id).name:a.class_name;const written=q&&[...map.values()].some(y=>y.source_table==='questions'&&y.snapshot.quiz_id===a.quiz_id&&y.snapshot.qtype==='written');return {kind:x.source_table,id:x.source_id,name:a.student_name||'',roll:a.roll_no||'',cls:cls||'',device:a.device_id||'',title:p.title||'Archived assessment',date:a.submitted_at,score:a.score,max:q?a.total:p.max_marks,graded:a.score!=null&&(!written||!!a.written_graded_at),deleted:x.operation==='DELETE_BEFORE',raw:a};});
+ status.textContent=arcRecords.length+' submitted records loaded.';archiveRender();
+ }catch(e){status.textContent='Archive error: '+e.message;}finally{arcLoading=false;}
+}
+function arcKey(a){return JSON.stringify([a.name.trim().toLowerCase(),a.roll.trim().toLowerCase(),a.device||a.cls.toLowerCase()]);}
+function archiveRender(){const groups=new Map();for(const a of arcRecords){const k=arcKey(a);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a);}const q=$('arcSearch').value.trim().toLowerCase();const matches=[...groups].filter(([k,rows])=>{const a=rows[0];return [a.name,a.roll,a.cls,a.name.split(/\s+/).map(x=>x[0]).join('')].join(' ').toLowerCase().includes(q);});$('arcStudents').innerHTML=matches.slice(0,100).map(([k,rows])=>'<button type="button" class="ghost full" data-arc="'+esc(k)+'">'+esc(rows[0].name+' · '+rows[0].roll+' · '+rows[0].cls)+' ('+rows.length+')</button>').join('')+(matches.length>100?'<p>Refine search to see more students.</p>':'');const rows=groups.get(arcSelected);if(!rows){$('arcDetail').innerHTML='';return;}const list=rows.filter(a=>a.kind===arcMode).sort((a,b)=>a.date.localeCompare(b.date));const valid=list.filter(a=>a.graded&&Number(a.max)>0&&Number.isFinite(Number(a.score)));const earned=valid.reduce((n,a)=>n+Number(a.score),0),total=valid.reduce((n,a)=>n+Number(a.max),0);$('arcDetail').innerHTML='<h2>'+esc(rows[0].name)+'</h2><div class="row"><button type="button" data-arcmode="attempts">Quizzes</button><button type="button" data-arcmode="assignment_entries">Assignments</button></div><h3>'+list.length+' submissions · '+(total?(100*earned/total).toFixed(1)+'%':'Not graded')+'</h3><p class="hint">Weighted percentage of graded submissions; '+(list.length-valid.length)+' ungraded or missing maximum marks.</p>'+list.map(a=>{const p=a.graded&&Number(a.max)>0?100*Number(a.score)/Number(a.max):null;return '<details class="item"><summary>'+esc(a.title)+' · '+esc(a.date.slice(0,10))+' · '+(p===null?'Pending':esc(a.score+'/'+a.max+' ('+p.toFixed(1)+'%)'))+(a.deleted?' · Archived':'')+'</summary>'+(p===null?'':'<progress max="100" value="'+Math.max(0,Math.min(100,p))+'" style="width:100%"></progress>')+'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(a.raw,null,2))+'</pre></details>';}).join('');}
+$('arcRefresh').onclick=archiveLoad;$('arcSearch').oninput=archiveRender;$('arcStudents').onclick=e=>{const b=e.target.closest('[data-arc]');if(b){arcSelected=b.dataset.arc;archiveRender();}};$('arcDetail').onclick=e=>{const b=e.target.closest('[data-arcmode]');if(b){arcMode=b.dataset.arcmode;archiveRender();}};
+
 const goTab = (t) => document.querySelector('.tabs button[data-tab="' + t + '"]').click();
 
 /* ---------- Question builder ---------- */
